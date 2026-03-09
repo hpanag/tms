@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="description" content="TMS - Transportation Management System" />
+    <title>TMS</title>
+    <link rel="icon" href="./favicon.ico" />
+    <!-- CSS -->
+    <link href="./dist/css/tabler.min.css" rel="stylesheet" />
+    <link href="./dist/css/tabler-flags.min.css" rel="stylesheet" />
+    <link href="./dist/css/tabler-socials.min.css" rel="stylesheet" />
+    <link href="./dist/css/tabler-payments.min.css" rel="stylesheet" />
+    <link href="./dist/css/tabler-vendors.min.css" rel="stylesheet" />
+    <!-- Font -->
+    <style>
+        @import url("https://rsms.me/inter/inter.css");
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- NAVBAR -->
+        <header class="navbar navbar-expand-md d-print-none">
+            <div class="container-xl">
+                <!-- Toggler -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu"
+                    aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Logo -->
+                <div class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+                    <a href=".">
+                        <span class="fw-bold fs-3">TMS</span>
+                    </a>
+                </div>
+
+
+            </div>
+        </header>
+
+        <!-- SECONDARY NAV / MENU -->
+        <header class="navbar-expand-md">
+            <div class="collapse navbar-collapse" id="navbar-menu">
+                <div class="navbar">
+                    <div class="container-xl">
+                        <div class="row flex-fill align-items-center">
+                            <div class="col">
+                                <ul class="navbar-nav">
+                                    <li class="nav-item active">
+                                        <a class="nav-link" href="./">
+                                            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="icon icon-1">
+                                                    <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                                                    <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                                                    <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                                                </svg>
+                                            </span>
+                                            <span class="nav-link-title">Home</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- END NAVBAR -->
+
+        <div class="page-wrapper">
+
+            <!-- PAGE HEADER -->
+            <div class="page-header d-print-none">
+                <div class="container-xl">
+                    <div class="row g-2 align-items-center">
+                        <div class="col">
+                            <h2 class="page-title">
+                                Dashboard
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END PAGE HEADER -->
+
+            <!-- PAGE BODY -->
+            <div class="page-body">
+                <div class="container-xl">
+                    <!-- STATUS SUMMARY CARDS -->
+                    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-6 g-3 mb-3" id="status-cards">
+                        <div class="col">
+                            <div class="card text-center status-card status-card-selected" data-filter="all"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0" id="count-all">5</div>
+                                </div>
+                                <div class="bg-dark text-white py-2 fw-semibold" style="letter-spacing:.03em;">All</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card text-center status-card" data-filter="Delivered"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0 status-count" data-status="Delivered">1</div>
+                                </div>
+                                <div class="bg-green text-white py-2 fw-semibold" style="letter-spacing:.03em;">
+                                    Delivered</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card text-center status-card" data-filter="In Transit"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0 status-count" data-status="In Transit">1</div>
+                                </div>
+                                <div class="bg-yellow text-white py-2 fw-semibold" style="letter-spacing:.03em;">In
+                                    Transit</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card text-center status-card" data-filter="Processing"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0 status-count" data-status="Processing">1</div>
+                                </div>
+                                <div class="bg-blue text-white py-2 fw-semibold" style="letter-spacing:.03em;">
+                                    Processing</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card text-center status-card" data-filter="Delayed"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0 status-count" data-status="Delayed">1</div>
+                                </div>
+                                <div class="bg-red text-white py-2 fw-semibold" style="letter-spacing:.03em;">Delayed
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card text-center status-card" data-filter="Pending"
+                                style="overflow:hidden; cursor:pointer;">
+                                <div class="card-body py-2">
+                                    <div class="card-count fw-bold mb-0 status-count" data-status="Pending">1</div>
+                                </div>
+                                <div class="bg-orange text-white py-2 fw-semibold" style="letter-spacing:.03em;">Pending
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END STATUS SUMMARY CARDS -->
+
+
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Orders</h3>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-vcenter table-hover card-table" id="orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:2rem"></th>
+                                            <th><button class="table-sort" data-col="1">Order #</button></th>
+                                            <th><button class="table-sort" data-col="2">Status</button></th>
+                                            <th><button class="table-sort" data-col="3">Customer</button></th>
+                                            <th><button class="table-sort" data-col="4">Order Date</button></th>
+                                            <th><button class="table-sort" data-col="5">Promised Date</button></th>
+                                            <th><button class="table-sort" data-col="6">City</button></th>
+                                            <th><button class="table-sort" data-col="7">Carrier</button></th>
+                                            <th><button class="table-sort" data-col="8">Price</button></th>
+                                            <th><button class="table-sort" data-col="9">Tracking Status</button></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <!-- Row 1 -->
+                                        <tr class="order-row" data-target="detail-1" style="cursor:pointer;">
+                                            <td>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="expand-icon icon icon-sm text-muted" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 6l6 6l-6 6" />
+                                                </svg>
+                                            </td>
+                                            <td data-value="TMS-10041"><span
+                                                    class="text-primary fw-semibold">#TMS-10041</span></td>
+                                            <td data-value="Delivered"><span class="badge bg-green-lt">Delivered</span>
+                                            </td>
+                                            <td data-value="Acme Corp">Acme Corp</td>
+                                            <td data-value="2026-03-01">Mar 01, 2026</td>
+                                            <td data-value="2026-03-04">Mar 04, 2026</td>
+                                            <td data-value="Toronto, ON">Toronto, ON</td>
+                                            <td data-value="FedEx">FedEx</td>
+                                            <td data-value="312.50">$312.50</td>
+                                            <td data-value="Package Delivered"><span class="badge bg-teal-lt">Package
+                                                    Delivered</span></td>
+                                        </tr>
+                                        <tr class="order-detail d-none" id="detail-1">
+                                            <td colspan="10" class="bg-muted-lt">
+                                                <div class="row g-3 py-2 px-3">
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Weight</div>
+                                                        <div class="fw-semibold">18.5 kg</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Dimensions</div>
+                                                        <div class="fw-semibold">60 × 40 × 35 cm</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Number of Boxes</div>
+                                                        <div class="fw-semibold">3</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Service Level</div>
+                                                        <div class="fw-semibold">Standard Ground</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 2 -->
+                                        <tr class="order-row" data-target="detail-2" style="cursor:pointer;">
+                                            <td>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="expand-icon icon icon-sm text-muted" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 6l6 6l-6 6" />
+                                                </svg>
+                                            </td>
+                                            <td data-value="TMS-10042"><span
+                                                    class="text-primary fw-semibold">#TMS-10042</span></td>
+                                            <td data-value="In Transit"><span class="badge bg-yellow-lt">In
+                                                    Transit</span></td>
+                                            <td data-value="Global Supplies Ltd.">Global Supplies Ltd.</td>
+                                            <td data-value="2026-03-02">Mar 02, 2026</td>
+                                            <td data-value="2026-03-06">Mar 06, 2026</td>
+                                            <td data-value="Vancouver, BC">Vancouver, BC</td>
+                                            <td data-value="UPS">UPS</td>
+                                            <td data-value="487.00">$487.00</td>
+                                            <td data-value="Out for Delivery"><span class="badge bg-yellow-lt">Out for
+                                                    Delivery</span></td>
+                                        </tr>
+                                        <tr class="order-detail d-none" id="detail-2">
+                                            <td colspan="10" class="bg-muted-lt">
+                                                <div class="row g-3 py-2 px-3">
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Weight</div>
+                                                        <div class="fw-semibold">42.0 kg</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Dimensions</div>
+                                                        <div class="fw-semibold">120 × 60 × 50 cm</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Number of Boxes</div>
+                                                        <div class="fw-semibold">7</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Service Level</div>
+                                                        <div class="fw-semibold">Express 2-Day</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 3 -->
+                                        <tr class="order-row" data-target="detail-3" style="cursor:pointer;">
+                                            <td>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="expand-icon icon icon-sm text-muted" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 6l6 6l-6 6" />
+                                                </svg>
+                                            </td>
+                                            <td data-value="TMS-10043"><span
+                                                    class="text-primary fw-semibold">#TMS-10043</span></td>
+                                            <td data-value="Processing"><span class="badge bg-blue-lt">Processing</span>
+                                            </td>
+                                            <td data-value="Northern Parts Inc.">Northern Parts Inc.</td>
+                                            <td data-value="2026-03-03">Mar 03, 2026</td>
+                                            <td data-value="2026-03-08">Mar 08, 2026</td>
+                                            <td data-value="Calgary, AB">Calgary, AB</td>
+                                            <td data-value="Purolator">Purolator</td>
+                                            <td data-value="219.75">$219.75</td>
+                                            <td data-value="Label Created"><span class="badge bg-blue-lt">Label
+                                                    Created</span></td>
+                                        </tr>
+                                        <tr class="order-detail d-none" id="detail-3">
+                                            <td colspan="10" class="bg-muted-lt">
+                                                <div class="row g-3 py-2 px-3">
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Weight</div>
+                                                        <div class="fw-semibold">9.2 kg</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Dimensions</div>
+                                                        <div class="fw-semibold">45 × 30 × 25 cm</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Number of Boxes</div>
+                                                        <div class="fw-semibold">2</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Service Level</div>
+                                                        <div class="fw-semibold">Next Day Air</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 4 -->
+                                        <tr class="order-row" data-target="detail-4" style="cursor:pointer;">
+                                            <td>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="expand-icon icon icon-sm text-muted" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 6l6 6l-6 6" />
+                                                </svg>
+                                            </td>
+                                            <td data-value="TMS-10044"><span
+                                                    class="text-primary fw-semibold">#TMS-10044</span></td>
+                                            <td data-value="Delayed"><span class="badge bg-red-lt">Delayed</span></td>
+                                            <td data-value="Westside Wholesale">Westside Wholesale</td>
+                                            <td data-value="2026-02-28">Feb 28, 2026</td>
+                                            <td data-value="2026-03-03">Mar 03, 2026</td>
+                                            <td data-value="Montreal, QC">Montreal, QC</td>
+                                            <td data-value="DHL">DHL</td>
+                                            <td data-value="654.00">$654.00</td>
+                                            <td data-value="Exception"><span class="badge bg-red-lt">Exception</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="order-detail d-none" id="detail-4">
+                                            <td colspan="10" class="bg-muted-lt">
+                                                <div class="row g-3 py-2 px-3">
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Weight</div>
+                                                        <div class="fw-semibold">65.8 kg</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Dimensions</div>
+                                                        <div class="fw-semibold">150 × 80 × 70 cm</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Number of Boxes</div>
+                                                        <div class="fw-semibold">12</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Service Level</div>
+                                                        <div class="fw-semibold">Freight LTL</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Row 5 -->
+                                        <tr class="order-row" data-target="detail-5" style="cursor:pointer;">
+                                            <td>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="expand-icon icon icon-sm text-muted" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 6l6 6l-6 6" />
+                                                </svg>
+                                            </td>
+                                            <td data-value="TMS-10045"><span
+                                                    class="text-primary fw-semibold">#TMS-10045</span></td>
+                                            <td data-value="Pending"><span class="badge bg-orange-lt">Pending</span>
+                                            </td>
+                                            <td data-value="Eastlink Distributors">Eastlink Distributors</td>
+                                            <td data-value="2026-03-04">Mar 04, 2026</td>
+                                            <td data-value="2026-03-10">Mar 10, 2026</td>
+                                            <td data-value="Ottawa, ON">Ottawa, ON</td>
+                                            <td data-value="Canada Post">Canada Post</td>
+                                            <td data-value="98.20">$98.20</td>
+                                            <td data-value="Awaiting Pickup"><span class="badge bg-gray-lt">Awaiting
+                                                    Pickup</span></td>
+                                        </tr>
+                                        <tr class="order-detail d-none" id="detail-5">
+                                            <td colspan="10" class="bg-muted-lt">
+                                                <div class="row g-3 py-2 px-3">
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Weight</div>
+                                                        <div class="fw-semibold">3.4 kg</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Dimensions</div>
+                                                        <div class="fw-semibold">30 × 20 × 15 cm</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Number of Boxes</div>
+                                                        <div class="fw-semibold">1</div>
+                                                    </div>
+                                                    <div class="col-sm-6 col-md-3">
+                                                        <div class="text-muted small mb-1">Service Level</div>
+                                                        <div class="fw-semibold">Economy</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END PAGE BODY -->
+
+            <style>
+                .order-detail td {
+                    border-top: none !important;
+                    padding: 0 !important;
+                }
+
+                .order-row.expanded>td:first-child .expand-icon {
+                    transform: rotate(90deg);
+                }
+
+                .expand-icon {
+                    transition: transform 0.25s ease;
+                }
+
+                .bg-muted-lt {
+                    background-color: var(--tblr-gray-100, #f4f6fa);
+                }
+
+                /* Animated detail panel */
+                .detail-inner {
+                    max-height: 0;
+                    overflow: hidden;
+                    opacity: 0;
+                    transition: max-height 0.35s ease, opacity 0.25s ease;
+                }
+
+                .detail-inner.open {
+                    max-height: 300px;
+                    opacity: 1;
+                }
+
+                /* Status card count number */
+                .card-count {
+                    font-size: 1.75rem;
+                    line-height: 1.2;
+                }
+
+                /* Sort direction indicators */
+                .table-sort[data-dir="asc"]::after {
+                    content: " \2191";
+                    opacity: 0.6;
+                }
+
+                .table-sort[data-dir="desc"]::after {
+                    content: " \2193";
+                    opacity: 0.6;
+                }
+
+                /* Status card selection */
+                .status-card {
+                    transition: transform 0.18s ease, box-shadow 0.18s ease;
+                }
+
+                .status-card:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+                }
+
+                .status-card-selected {
+                    transform: translateY(-3px);
+                    box-shadow: 0 0 0 3px var(--tblr-primary, #066fd1), 0 6px 20px rgba(0, 0, 0, 0.13);
+                }
+            </style>
+
+            <script>
+                (function () {
+                    var tbody = document.querySelector('#orders-table tbody');
+                    /* Columns that sort numerically (1-based, matching data-col) */
+                    var numericCols = [8];
+                    /* Columns that sort as dates */
+                    var dateCols = [4, 5];
+
+                    /* ── Init: wrap each detail td content in .detail-inner for animation ── */
+                    document.querySelectorAll('.order-detail').forEach(function (detailTr) {
+                        detailTr.classList.remove('d-none');
+                        var td = detailTr.querySelector('td');
+                        var wrapper = document.createElement('div');
+                        wrapper.className = 'detail-inner';
+                        while (td.firstChild) { wrapper.appendChild(td.firstChild); }
+                        td.appendChild(wrapper);
+                    });
+
+                    /* ── Expand / collapse ── */
+                    tbody.addEventListener('click', function (e) {
+                        var row = e.target.closest('.order-row');
+                        if (!row) return;
+                        var targetId = row.getAttribute('data-target');
+                        var inner = document.querySelector('#' + targetId + ' .detail-inner');
+                        var isOpen = inner.classList.contains('open');
+
+                        document.querySelectorAll('.detail-inner').forEach(function (el) { el.classList.remove('open'); });
+                        document.querySelectorAll('.order-row').forEach(function (r) { r.classList.remove('expanded'); });
+
+                        if (!isOpen) {
+                            inner.classList.add('open');
+                            row.classList.add('expanded');
+                        }
+                    });
+
+                    /* ── Column sort ── */
+                    document.querySelectorAll('.table-sort').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var col = parseInt(this.getAttribute('data-col'), 10);
+                            var dir = this.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+
+                            /* Reset all sort buttons then set active one */
+                            document.querySelectorAll('.table-sort').forEach(function (b) {
+                                b.removeAttribute('data-dir');
+                            });
+                            this.setAttribute('data-dir', dir);
+
+                            /* Collect row PAIRS: [mainRow, detailRow] — keep them together */
+                            var pairs = [];
+                            var rows = Array.from(tbody.children);
+                            for (var i = 0; i < rows.length; i++) {
+                                if (rows[i].classList.contains('order-row')) {
+                                    pairs.push([rows[i], rows[i + 1]]);
+                                    i++; /* skip the paired detail row */
+                                }
+                            }
+
+                            pairs.sort(function (a, b) {
+                                /* td index 0 = chevron column, so td[col] aligns with data-col */
+                                var aVal = a[0].querySelectorAll('td')[col].getAttribute('data-value') || '';
+                                var bVal = b[0].querySelectorAll('td')[col].getAttribute('data-value') || '';
+                                var cmp;
+                                if (numericCols.indexOf(col) !== -1) {
+                                    cmp = parseFloat(aVal) - parseFloat(bVal);
+                                } else if (dateCols.indexOf(col) !== -1) {
+                                    cmp = new Date(aVal) - new Date(bVal);
+                                } else {
+                                    cmp = aVal.localeCompare(bVal);
+                                }
+                                return dir === 'asc' ? cmp : -cmp;
+                            });
+
+                            /* Close all expanded rows, then re-append sorted pairs */
+                            document.querySelectorAll('.detail-inner').forEach(function (el) { el.classList.remove('open'); });
+                            document.querySelectorAll('.order-row').forEach(function (r) { r.classList.remove('expanded'); });
+
+                            pairs.forEach(function (pair) {
+                                tbody.appendChild(pair[0]);
+                                tbody.appendChild(pair[1]);
+                            });
+                        });
+                    });
+
+                    /* ── Status summary cards ── */
+                    function updateStatusCounts() {
+                        var counts = {};
+                        var total = 0;
+                        tbody.querySelectorAll('.order-row').forEach(function (row) {
+                            var val = row.querySelectorAll('td')[2].getAttribute('data-value') || '';
+                            counts[val] = (counts[val] || 0) + 1;
+                            total++;
+                        });
+                        document.querySelectorAll('.status-count').forEach(function (el) {
+                            var status = el.getAttribute('data-status');
+                            el.textContent = counts[status] || 0;
+                        });
+                        var allEl = document.getElementById('count-all');
+                        if (allEl) allEl.textContent = total;
+                    }
+                    updateStatusCounts();
+
+                    /* ── Status card selection ── */
+                    document.querySelectorAll('.status-card').forEach(function (card) {
+                        card.addEventListener('click', function () {
+                            document.querySelectorAll('.status-card').forEach(function (c) {
+                                c.classList.remove('status-card-selected');
+                            });
+                            this.classList.add('status-card-selected');
+                        });
+                    });
+                })();
+            </script>
+
+            <!-- FOOTER -->
+            <footer class="footer footer-transparent d-print-none">
+                <div class="container-xl">
+                    <div class="row text-center align-items-center flex-row-reverse">
+                        <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                            <ul class="list-inline list-inline-dots mb-0">
+                                <li class="list-inline-item">
+                                    Copyright &copy; 2025 TMS. All rights reserved.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- END FOOTER -->
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./dist/js/tabler.min.js" defer></script>
+</body>
+
+</html>
