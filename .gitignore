@@ -1,0 +1,5 @@
+# Ignore the original folder
+original/
+
+# macOS
+.DS_Store
